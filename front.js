@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (mainQuote) {
                 mainQuote.style.setProperty('--show-cursor', '0');
             }
-            secondaryText.style.opacity = '1';
+            secondaryText.style.opacity = '0.9';
             secondaryText.style.transform = 'translateY(0)';
         }, 1800);
         

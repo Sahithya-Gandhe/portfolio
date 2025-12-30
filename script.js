@@ -2,10 +2,16 @@
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
 
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    navLinks.classList.toggle('show');
-});
+if (hamburger && navLinks) {
+    hamburger.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        console.log('Hamburger clicked!');
+        hamburger.classList.toggle('open');
+        navLinks.classList.toggle('show');
+        console.log('navLinks classes:', navLinks.className);
+    });
+}
 
 // Smooth scrolling for navigation links
 const navLinksElements = document.querySelectorAll('.nav-link');
@@ -638,4 +644,94 @@ document.addEventListener('DOMContentLoaded', () => {
             window.open(resumeUrl, '_blank', 'noopener,noreferrer');
         });
     }
+
+    // Contact Form EmailJS Integration
+    initContactForm();
 });
+
+// EmailJS Contact Form Handler
+function initContactForm() {
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    if (!contactForm) return;
+
+    // Initialize EmailJS with your public key
+    emailjs.init('abO37XlDGcvVTgHgG');
+
+    contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        // Validate
+        if (!name || !email || !message) {
+            showStatus('Please fill in all fields.', 'error');
+            return;
+        }
+
+        // Show loading state
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Sending...</span>';
+
+        try {
+            // Send both emails simultaneously
+            const [notificationResponse, autoReplyResponse] = await Promise.all([
+                // Email to YOU (gsahithya142@gmail.com) - notification about new contact
+                emailjs.send('service_xbqj14m', 'template_fho6w4f', {
+                    name: name,
+                    title: message,
+                    email: 'gsahithya142@gmail.com',
+                    to_email: 'gsahithya142@gmail.com'
+                }),
+                // Auto-reply to the SENDER (email from form) - confirmation email
+                emailjs.send('service_xbqj14m', 'template_7k6qxbo', {
+                    name: name,
+                    title: message,
+                    email: email,
+                    to_email: email
+                })
+            ]);
+
+            if (notificationResponse.status === 200) {
+                showStatus('Message sent successfully! I\'ll get back to you soon.', 'success');
+                contactForm.reset();
+            }
+        } catch (error) {
+            console.error('EmailJS Error:', error);
+            // Fallback to mailto if EmailJS fails
+            openMailto(name, email, message);
+        }
+
+        // Reset button
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> <span>Send Message</span>';
+    });
+
+    function showStatus(message, type) {
+        formStatus.textContent = message;
+        formStatus.className = `form-status ${type}`;
+        formStatus.style.display = 'block';
+        
+        // Hide after 5 seconds
+        setTimeout(() => {
+            formStatus.style.display = 'none';
+        }, 5000);
+    }
+
+    function openMailto(name, email, message) {
+        const subject = encodeURIComponent('Portfolio Contact: Message from ' + name);
+        const body = encodeURIComponent(
+            `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+        );
+        const mailtoLink = `mailto:sahithyagandhe@gmail.com?subject=${subject}&body=${body}`;
+        
+        // Open mailto link
+        window.location.href = mailtoLink;
+        showStatus('Opening your email client...', 'success');
+    }
+}
