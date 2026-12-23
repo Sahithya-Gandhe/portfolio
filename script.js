@@ -1,8 +1,14 @@
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Mobile menu toggle functionality
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
 
 if (hamburger && navLinks) {
+    // Keep the button's spoken state in step with the menu, however it was closed
+    new MutationObserver(() => hamburger.setAttribute('aria-expanded', String(hamburger.classList.contains('open'))))
+        .observe(hamburger, { attributes: true, attributeFilter: ['class'] });
+
     hamburger.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -108,8 +114,8 @@ const themeToggle = document.getElementById('themeToggle');
 const themeIcon = document.getElementById('themeIcon');
 const body = document.body;
 
-// Check for saved theme preference or default to light mode
-const currentTheme = localStorage.getItem('theme') || 'light';
+// Check for saved theme preference or default to dark mode
+const currentTheme = localStorage.getItem('theme') || 'dark';
 body.setAttribute('data-theme', currentTheme);
 
 // Update icon based on current theme
@@ -143,8 +149,8 @@ themeToggle.addEventListener('click', () => {
 // Scroll animations
 function initScrollAnimations() {
     const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        threshold: 0, // tall sections may never reach a percentage threshold
+        rootMargin: '0px 0px -80px 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -235,26 +241,6 @@ function addRippleEffect() {
     });
 }
 
-// Smooth reveal animation for cards
-function initCardRevealAnimations() {
-    const cards = document.querySelectorAll('.project-card, .experience-card, .achievement-card');
-
-    const cardObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry, index) => {
-            if (entry.isIntersecting) {
-                setTimeout(() => {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }, index * 100);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    cards.forEach(card => {
-        cardObserver.observe(card);
-    });
-}
-
 // Add hover sound effect (optional)
 function initHoverEffects() {
     const interactiveElements = document.querySelectorAll('.project-card, .nav-links a, .theme-toggle');
@@ -288,14 +274,16 @@ function createMatrixRain() {
         }, 5000);
     }
 
-    // Only show matrix effect in dark mode
+    // Only show matrix effect in dark mode, with a single timer
+    let matrixTimer = null;
     function toggleMatrixEffect() {
         const isDark = document.body.getAttribute('data-theme') === 'dark';
         matrixContainer.style.display = isDark ? 'block' : 'none';
         
-        if (isDark) {
-            setInterval(createMatrixChar, 100);
-        }
+        clearInterval(matrixTimer);
+        matrixTimer = isDark
+            ? setInterval(() => { if (!document.hidden) createMatrixChar(); }, 100)
+            : null;
     }
 
     toggleMatrixEffect();
@@ -303,20 +291,6 @@ function createMatrixRain() {
     // Listen for theme changes
     const observer = new MutationObserver(toggleMatrixEffect);
     observer.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
-}
-
-// Neural network nodes animation
-function createNeuralNodes() {
-    const nodeCount = 15;
-    
-    for (let i = 0; i < nodeCount; i++) {
-        const node = document.createElement('div');
-        node.className = 'neural-node';
-        node.style.left = Math.random() * 100 + 'vw';
-        node.style.top = Math.random() * 100 + 'vh';
-        node.style.animationDelay = Math.random() * 3 + 's';
-        document.body.appendChild(node);
-    }
 }
 
 // Advanced cursor trail effect
@@ -333,14 +307,18 @@ function initCursorTrail() {
         dot.style.borderRadius = '50%';
         dot.style.pointerEvents = 'none';
         dot.style.zIndex = '9999';
-        dot.style.opacity = (i / trailLength).toString();
+        dot.style.opacity = '0';
         dot.style.transition = 'all 0.1s ease';
         document.body.appendChild(dot);
         trail.push(dot);
     }
 
+    let idle;
     document.addEventListener('mousemove', (e) => {
+        clearTimeout(idle);
+        idle = setTimeout(() => trail.forEach(dot => { dot.style.opacity = '0'; }), 250);
         trail.forEach((dot, index) => {
+            dot.style.opacity = (index / trailLength).toString();
             setTimeout(() => {
                 dot.style.left = e.clientX + 'px';
                 dot.style.top = e.clientY + 'px';
@@ -378,18 +356,11 @@ function initOptimizedScrollAnimations() {
     
     function updateAnimations() {
         const scrolled = window.pageYOffset;
-        const windowHeight = window.innerHeight;
-        
-        // Parallax for hero section
-        const hero = document.querySelector('.hero-image img');
-        if (hero) {
-            const heroRect = hero.getBoundingClientRect();
-            if (heroRect.top < windowHeight && heroRect.bottom > 0) {
-                const rate = scrolled * -0.3;
-                hero.style.transform = `translateY(${rate}px) rotateY(${scrolled * 0.05}deg)`;
-            }
-        }
-        
+        // Reading progress along the bottom of the navbar
+        const progress = document.getElementById('scrollProgress');
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress) progress.style.transform = `scaleX(${scrollable > 0 ? scrolled / scrollable : 0})`;
+
         // Navbar blur effect
         const navbar = document.querySelector('.navbar');
         if (navbar) {
@@ -410,75 +381,47 @@ function initOptimizedScrollAnimations() {
     window.addEventListener('scroll', requestTick);
 }
 
-// AI-inspired particle system
-function initParticleSystem() {
-    const canvas = document.createElement('canvas');
-    canvas.style.position = 'fixed';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    canvas.style.pointerEvents = 'none';
-    canvas.style.zIndex = '-1';
-    canvas.style.opacity = '0.3';
-    document.body.appendChild(canvas);
+// Side-scrolling project row: arrows and progress bar
+function initScrollers() {
+    document.querySelectorAll('.scroller').forEach(scroller => {
+        const track = scroller.querySelector('.track');
+        const [prev, next] = scroller.querySelectorAll('.arrow');
+        const bar = scroller.querySelector('.progress span');
 
-    const ctx = canvas.getContext('2d');
-    const particles = [];
-    
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    
-    function createParticle() {
-        return {
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            vx: (Math.random() - 0.5) * 0.5,
-            vy: (Math.random() - 0.5) * 0.5,
-            size: Math.random() * 2 + 1,
-            opacity: Math.random() * 0.5 + 0.2
-        };
-    }
-    
-    function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        // Only show particles in dark mode
-        const isDark = document.body.getAttribute('data-theme') === 'dark';
-        if (!isDark) {
-            requestAnimationFrame(animate);
-            return;
+        function update() {
+            prev.disabled = track.scrollLeft < 8;
+            next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+            const seen = track.clientWidth / track.scrollWidth;
+            const progress = track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth);
+            bar.style.width = `${seen * 100}%`;
+            bar.style.left = `${progress * (1 - seen) * 100}%`;
+            scroller.classList.toggle('at-start', prev.disabled);
+            scroller.classList.toggle('at-end', next.disabled);
         }
-        
-        ctx.fillStyle = '#00d4ff';
-        
-        particles.forEach((particle, index) => {
-            particle.x += particle.vx;
-            particle.y += particle.vy;
-            
-            if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
-            if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
-            
-            ctx.globalAlpha = particle.opacity;
-            ctx.beginPath();
-            ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-            ctx.fill();
+        function move(direction) {
+            const items = track.children;
+            const step = items[1].offsetLeft - items[0].offsetLeft;
+            const count = Math.max(1, Math.floor(track.clientWidth / step));
+            track.scrollBy({ left: direction * step * count, behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+
+        prev.addEventListener('click', () => move(-1));
+        next.addEventListener('click', () => move(1));
+        track.addEventListener('scroll', update, { passive: true });
+        new ResizeObserver(update).observe(track);
+        update();
+    });
+}
+
+// Light that follows the pointer across a skill panel
+function initSkillGlow() {
+    document.querySelectorAll('.skill-panel').forEach(panel => {
+        panel.addEventListener('pointermove', e => {
+            const r = panel.getBoundingClientRect();
+            panel.style.setProperty('--x', `${e.clientX - r.left}px`);
+            panel.style.setProperty('--y', `${e.clientY - r.top}px`);
         });
-        
-        requestAnimationFrame(animate);
-    }
-    
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    
-    // Initialize particles
-    for (let i = 0; i < 50; i++) {
-        particles.push(createParticle());
-    }
-    
-    animate();
+    });
 }
 
 // Front Page Functionality
@@ -587,19 +530,21 @@ function initMainPortfolio() {
     initOptimizedScrollAnimations();
     initSkillTagAnimations();
     addRippleEffect();
-    initCardRevealAnimations();
     initHoverEffects();
     
     // Initialize advanced effects
-    createMatrixRain();
-    createNeuralNodes();
-    initCursorTrail();
-    initParticleSystem();
+    startNetwork(document.getElementById('hero'), reducedMotion);
+    initScrollers();
+    initSkillGlow();
+    if (!reducedMotion) {
+        createMatrixRain();
+        if (window.matchMedia('(pointer: fine)').matches) initCursorTrail();
+    }
 
     // Enhanced typing effect for hero title
     setTimeout(() => {
         const heroTitle = document.querySelector('.hero-text h1');
-        if (heroTitle) {
+        if (heroTitle && !reducedMotion) {
             const originalText = heroTitle.textContent;
             enhancedTypeWriter(heroTitle, originalText, 100);
         }
@@ -698,7 +643,7 @@ function initContactForm() {
             ]);
 
             if (notificationResponse.status === 200) {
-                showStatus('Message sent successfully! I\'ll get back to you soon.', 'success');
+                showStatus('Got it, thank you. I\'ll reply by email.', 'success');
                 contactForm.reset();
             }
         } catch (error) {
