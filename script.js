@@ -303,14 +303,18 @@ function initCursorTrail() {
         dot.style.borderRadius = '50%';
         dot.style.pointerEvents = 'none';
         dot.style.zIndex = '9999';
-        dot.style.opacity = (i / trailLength).toString();
+        dot.style.opacity = '0';
         dot.style.transition = 'all 0.1s ease';
         document.body.appendChild(dot);
         trail.push(dot);
     }
 
+    let idle;
     document.addEventListener('mousemove', (e) => {
+        clearTimeout(idle);
+        idle = setTimeout(() => trail.forEach(dot => { dot.style.opacity = '0'; }), 250);
         trail.forEach((dot, index) => {
+            dot.style.opacity = (index / trailLength).toString();
             setTimeout(() => {
                 dot.style.left = e.clientX + 'px';
                 dot.style.top = e.clientY + 'px';
@@ -368,15 +372,22 @@ function initOptimizedScrollAnimations() {
     window.addEventListener('scroll', requestTick);
 }
 
-// Side-scrolling project rows with previous / next buttons
+// Side-scrolling project row: arrows and progress bar
 function initScrollers() {
     document.querySelectorAll('.scroller').forEach(scroller => {
         const track = scroller.querySelector('.track');
         const [prev, next] = scroller.querySelectorAll('.arrow');
+        const bar = scroller.querySelector('.progress span');
 
         function update() {
             prev.disabled = track.scrollLeft < 8;
             next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+            const seen = track.clientWidth / track.scrollWidth;
+            const progress = track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth);
+            bar.style.width = `${seen * 100}%`;
+            bar.style.left = `${progress * (1 - seen) * 100}%`;
+            scroller.classList.toggle('at-start', prev.disabled);
+            scroller.classList.toggle('at-end', next.disabled);
         }
         function move(direction) {
             const items = track.children;

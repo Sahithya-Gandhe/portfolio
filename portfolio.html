@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="main.css?v=4">
+    <link rel="stylesheet" href="main.css?v=5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Visual layer on top of main.css. Remove this line to go back to the old look. -->
-    <link rel="stylesheet" href="enhance.css?v=4">
+    <link rel="stylesheet" href="enhance.css?v=5">
     <meta property="og:title" content="Sahithya Gande - Portfolio">
     <meta property="og:image" content="sahi.jfif">
 </head>
@@ -128,157 +128,135 @@
         <section class="projects" id="projects">
             <h2 class="section-title">Projects</h2>
             <div class="scroller">
-                <div class="scroller-head">
-                    <h3>Featured work</h3>
-                    <div class="arrows">
-                        <button type="button" class="arrow" aria-label="Previous featured project"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                        <button type="button" class="arrow" aria-label="Next featured project"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-                    </div>
-                </div>
-                <div class="track features" tabindex="0" role="region" aria-label="Featured projects">
-                <article class="feature">
-                    <a class="feature-shot" href="https://mysifarish.ai" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/mysifarish.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
-                    <div class="feature-text">
-                        <h4>MySifarish</h4>
-                        <p class="feature-type">AI and RAG discovery engine</p>
-                        <ul class="points">
-                            <li><strong>RAG and semantic retrieval.</strong> Semantic embeddings and vector search retrieve relevant recommendations across places, movies and books.</li>
-                            <li><strong>ML ranking and knowledge graph.</strong> A multi-factor ranking system models user trust networks to make recommendations more relevant.</li>
-                            <li><strong>Backend and performance.</strong> Node.js and Express.js APIs with PostgreSQL and Redis caching keep retrieval fast under concurrent traffic.</li>
-                            <li><strong>Cloud infrastructure.</strong> AWS and Firebase handle authentication, real-time data and production deployments.</li>
-                        </ul>
-                        <p class="feature-stack">Built with Python, FastAPI, Node.js, Vector DB, PostgreSQL, Redis, AWS</p>
-                        <a class="visit-btn" href="https://mysifarish.ai" target="_blank" rel="noopener noreferrer" aria-label="Visit MySifarish">Visit site</a>
-                    </div>
-                </article>
+                <div class="track" id="projectTrack" tabindex="0" role="region" aria-label="Projects, scrolls sideways">
+                    <article class="tile">
+                        <a class="tile-shot" href="https://mysifarish.ai" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/mysifarish.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>MySifarish</h3>
+                            <p class="tile-type">AI and RAG discovery engine</p>
+                            <p class="tile-desc">Recommends places, movies and books using semantic search and ML ranking.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://mysifarish.ai" target="_blank" rel="noopener noreferrer" aria-label="Visit MySifarish">Visit site</a></div>
+                        </div>
+                    </article>
 
-                <article class="feature">
-                    <a class="feature-shot" href="https://landingpage-virid-tau.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/kummify.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
-                    <div class="feature-text">
-                        <h4>Kummify</h4>
-                        <p class="feature-type">Personalized nutrition SaaS</p>
-                        <ul class="points">
-                            <li><strong>Secure by design.</strong> A full-stack SaaS backend with JWT authentication, authorization and protected application state.</li>
-                            <li><strong>Fast reports.</strong> Optimized MongoDB aggregation pipelines generate full nutrition metrics in under 5 seconds.</li>
-                        </ul>
-                        <p class="feature-stack">Built with Node.js, Express.js, MongoDB, React.js</p>
-                        <a class="visit-btn" href="https://landingpage-virid-tau.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Kummify">Visit site</a>
-                    </div>
-                </article>
+                    <article class="tile">
+                        <a class="tile-shot" href="https://cyond.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/cyond.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>Cyond</h3>
+                            <p class="tile-type">Construction tech</p>
+                            <p class="tile-desc">Building inspections, NDT service bookings and structural safety audits.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://cyond.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Cyond">Visit site</a></div>
+                        </div>
+                    </article>
 
-                <article class="feature">
-                    <a class="feature-shot" href="https://hourgym.in/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/hourgym.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
-                    <div class="feature-text">
-                        <h4>HourGym</h4>
-                        <p class="feature-type">Multi-tenant reservation engine</p>
-                        <ul class="points">
-                            <li><strong>Reliable scheduling.</strong> A PostgreSQL scheduling design with atomic updates, integrity constraints and high-concurrency availability queries.</li>
-                            <li><strong>One API for web and mobile.</strong> Express.js REST APIs with structured request validation and type-safe data handling.</li>
-                        </ul>
-                        <p class="feature-stack">Built with Node.js, PostgreSQL, Next.js, REST APIs</p>
-                        <a class="visit-btn" href="https://hourgym.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit HourGym">Visit site</a>
-                    </div>
-                </article>
-                </div>
-            </div>
+                    <article class="tile">
+                        <a class="tile-shot" href="https://hourgym.in/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/hourgym.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>HourGym</h3>
+                            <p class="tile-type">Reservation engine</p>
+                            <p class="tile-desc">Gym booking by the hour, day or week, with one API for web and mobile.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://hourgym.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit HourGym">Visit site</a></div>
+                        </div>
+                    </article>
 
-            <div class="scroller">
-                <div class="scroller-head">
-                    <h3>More projects</h3>
-                    <div class="arrows">
-                        <button type="button" class="arrow" aria-label="Previous projects"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                        <button type="button" class="arrow" aria-label="Next projects"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-                    </div>
-                </div>
-                <div class="track tiles" tabindex="0" role="region" aria-label="More projects">
-                <article class="tile">
-                    <div class="tile-shot"><img src="projects/cyond.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></div>
-                    <div class="tile-text">
-                        <h4>Cyond</h4>
-                        <p>Building inspections, NDT service bookings and structural safety audits.</p>
-                        <p class="tile-links"><a href="https://cyond.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Cyond">Visit site</a></p>
-                    </div>
-                </article>
+                    <article class="tile">
+                        <a class="tile-shot" href="https://landingpage-virid-tau.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/kummify.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>Kummify</h3>
+                            <p class="tile-type">Nutrition SaaS</p>
+                            <p class="tile-desc">Secure SaaS backend that builds full nutrition metrics in under 5 seconds.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://landingpage-virid-tau.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Kummify">Visit site</a></div>
+                        </div>
+                    </article>
 
-                <article class="tile">
-                    <div class="tile-shot"><img src="projects/nutrimony.jpg" alt="" width="1100" height="558" loading="lazy" decoding="async"></div>
-                    <div class="tile-text">
-                        <h4>Nutrimony</h4>
-                        <p>Personalized nutrition platform with secure sign-in and custom reports.</p>
-                        <p class="tile-links"><a href="https://www.nutrimony.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Nutrimony">Visit site</a></p>
-                    </div>
-                </article>
+                    <article class="tile">
+                        <a class="tile-shot" href="https://www.nutrimony.in/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/nutrimony.jpg" alt="" width="1100" height="558" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>Nutrimony</h3>
+                            <p class="tile-type">Nutrition platform</p>
+                            <p class="tile-desc">Personalized nutrition planning with secure sign-in and custom reports.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://www.nutrimony.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Nutrimony">Visit site</a></div>
+                        </div>
+                    </article>
 
-                <article class="tile">
-                    <div class="tile-shot"><img src="projects/zeeva.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></div>
-                    <div class="tile-text">
-                        <h4>Zeeva by Omni</h4>
-                        <p>Premium marketplace for fresh meat and seafood.</p>
-                        <p class="tile-links"><a href="https://zeevaprelaunch-one.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Zeeva by Omni">Visit site</a></p>
-                    </div>
-                </article>
+                    <article class="tile">
+                        <a class="tile-shot" href="https://zeevaprelaunch-one.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/zeeva.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>Zeeva by Omni</h3>
+                            <p class="tile-type">E-commerce marketplace</p>
+                            <p class="tile-desc">Premium marketplace for fresh meat and seafood with live inventory.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://zeevaprelaunch-one.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Zeeva by Omni">Visit site</a></div>
+                        </div>
+                    </article>
 
-                <article class="tile">
-                    <div class="tile-shot"><img src="projects/sri-datta.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></div>
-                    <div class="tile-text">
-                        <h4>Sri Datta Hospitals</h4>
-                        <p>Doctor search, appointment booking and a hospital CRM.</p>
-                        <p class="tile-links"><a href="https://sridathahospitals.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sri Datta Hospitals">Visit site</a></p>
-                    </div>
-                </article>
+                    <article class="tile">
+                        <a class="tile-shot" href="https://sridathahospitals.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/sri-datta.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>Sri Datta Hospitals</h3>
+                            <p class="tile-type">Healthcare</p>
+                            <p class="tile-desc">Doctor search and appointment booking, backed by a hospital CRM.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://sridathahospitals.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sri Datta Hospitals">Visit site</a></div>
+                        </div>
+                    </article>
 
-                <article class="tile">
-                    <div class="tile-shot"><img src="projects/agastheeswara.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></div>
-                    <div class="tile-text">
-                        <h4>Sri Agastheeswara Devasthanam</h4>
-                        <p>Temple website with Annadanam donations and a management module.</p>
-                        <p class="tile-links"><a href="https://agastheeswaradevasthanam.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sri Agastheeswara Devasthanam">Visit site</a></p>
-                    </div>
-                </article>
+                    <article class="tile">
+                        <a class="tile-shot" href="https://agastheeswaradevasthanam.in/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/agastheeswara.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>Sri Agastheeswara Temple</h3>
+                            <p class="tile-type">Temple portal</p>
+                            <p class="tile-desc">Temple website with Annadanam donations and a management module.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://agastheeswaradevasthanam.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sri Agastheeswara Temple">Visit site</a></div>
+                        </div>
+                    </article>
 
-                <article class="tile">
-                    <div class="tile-shot"><img src="projects/sritwnoc.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></div>
-                    <div class="tile-text">
-                        <h4>NOC Management System</h4>
-                        <p>College approval workflow that cut turnaround from days to hours.</p>
-                        <p class="tile-links"><a href="https://sritwnoc-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit NOC Management System">Visit site</a><a href="https://github.com/Sahithya-Gandhe/sritwnoc" target="_blank" rel="noopener noreferrer" aria-label="NOC Management System code on GitHub">Code</a></p>
-                    </div>
-                </article>
+                    <article class="tile">
+                        <a class="tile-shot" href="https://sritwnoc-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/sritwnoc.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>NOC Management System</h3>
+                            <p class="tile-type">Approval workflow</p>
+                            <p class="tile-desc">College approvals online, cutting turnaround from days to hours.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://sritwnoc-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit NOC Management System">Visit site</a><a class="code-btn" href="https://github.com/Sahithya-Gandhe/sritwnoc" target="_blank" rel="noopener noreferrer" aria-label="NOC Management System code on GitHub">Code</a></div>
+                        </div>
+                    </article>
 
-                <article class="tile">
-                    <div class="tile-shot"><img src="projects/rebookhub.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></div>
-                    <div class="tile-text">
-                        <h4>Re-Book Hub</h4>
-                        <p>A store where students buy and sell used books and stationery.</p>
-                        <p class="tile-links"><a href="https://the-rebookhub.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Re-Book Hub">Visit site</a><a href="https://github.com/Sahithya-Gandhe/The-ReBookHub" target="_blank" rel="noopener noreferrer" aria-label="Re-Book Hub code on GitHub">Code</a></p>
-                    </div>
-                </article>
+                    <article class="tile">
+                        <a class="tile-shot" href="https://the-rebookhub.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/rebookhub.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>Re-Book Hub</h3>
+                            <p class="tile-type">Student resale store</p>
+                            <p class="tile-desc">A store where students buy and sell used books and stationery.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://the-rebookhub.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Re-Book Hub">Visit site</a><a class="code-btn" href="https://github.com/Sahithya-Gandhe/The-ReBookHub" target="_blank" rel="noopener noreferrer" aria-label="Re-Book Hub code on GitHub">Code</a></div>
+                        </div>
+                    </article>
 
-                <article class="tile">
-                    <div class="tile-shot"><img src="projects/virtual-assistant.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></div>
-                    <div class="tile-text">
-                        <h4>AI Virtual Assistant</h4>
-                        <p>Answers questions and automates tasks by voice.</p>
-                        <p class="tile-links"><a href="https://sahithya-gandhe.github.io/Virtual-WebAssistant/" target="_blank" rel="noopener noreferrer" aria-label="Visit AI Virtual Assistant">Visit site</a><a href="https://github.com/Sahithya-Gandhe/Virtual-WebAssistant" target="_blank" rel="noopener noreferrer" aria-label="AI Virtual Assistant code on GitHub">Code</a></p>
-                    </div>
-                </article>
+                    <article class="tile">
+                        <a class="tile-shot" href="https://sahithya-gandhe.github.io/Virtual-WebAssistant/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="projects/virtual-assistant.jpg" alt="" width="1100" height="688" loading="lazy" decoding="async"></a>
+                        <div class="tile-text">
+                            <h3>AI Virtual Assistant</h3>
+                            <p class="tile-type">Voice assistant</p>
+                            <p class="tile-desc">Answers questions and automates everyday tasks by voice.</p>
+                            <div class="tile-links"><a class="visit-btn" href="https://sahithya-gandhe.github.io/Virtual-WebAssistant/" target="_blank" rel="noopener noreferrer" aria-label="Visit AI Virtual Assistant">Visit site</a><a class="code-btn" href="https://github.com/Sahithya-Gandhe/Virtual-WebAssistant" target="_blank" rel="noopener noreferrer" aria-label="AI Virtual Assistant code on GitHub">Code</a></div>
+                        </div>
+                    </article>
 
-                <article class="tile">
-                    <div class="tile-shot project-diagram"><svg viewBox="0 0 480 300" aria-hidden="true">
+                    <article class="tile">
+                        <div class="tile-shot project-diagram"><svg viewBox="0 0 480 300" aria-hidden="true">
                                 <g class="wire"><path d="M80 150H160L210 90H290L340 150H400" /><path d="M160 150L210 210H290L340 150" /></g>
                                 <path class="wire hot" d="M80 150H160L210 90H290" />
                                 <g class="node"><circle cx="80" cy="150" r="20" /><circle cx="210" cy="210" r="16" /><circle cx="290" cy="210" r="16" /><circle cx="210" cy="90" r="16" /></g>
                                 <circle class="core" cx="290" cy="90" r="24" /><circle class="core-dot" cx="290" cy="90" r="8" />
                                 <path class="node" d="M400 118l40 18-40 18-40-18z" /><path class="line" d="M378 146v20c12 10 32 10 44 0v-20" />
                             </svg></div>
-                    <div class="tile-text">
-                        <h4>Loomy Labs</h4>
-                        <p>AI education platform with personalized learning modules.</p>
-                    </div>
-                </article>
+                        <div class="tile-text">
+                            <h3>Loomy Labs</h3>
+                            <p class="tile-type">AI education platform</p>
+                            <p class="tile-desc">Personalized learning modules generated with AI for active students.</p>
+                            <div class="tile-links"><span class="no-link">No public demo</span></div>
+                        </div>
+                    </article>
 
-                <article class="tile">
-                    <div class="tile-shot project-diagram"><svg viewBox="0 0 480 300" aria-hidden="true">
+                    <article class="tile">
+                        <div class="tile-shot project-diagram"><svg viewBox="0 0 480 300" aria-hidden="true">
                                 <g class="wire"><path d="M110 70H190L230 135" /><path d="M110 150H222" /><path d="M110 230H190L230 165" /></g>
                                 <path class="wire hot" d="M278 150H330" />
                                 <g class="node"><rect x="50" y="48" width="60" height="44" /><rect x="50" y="128" width="60" height="44" /><rect x="50" y="208" width="60" height="44" /></g>
@@ -287,11 +265,18 @@
                                 <path class="node" d="M330 108h110v84h-78l-18 18v-18h-14z" />
                                 <g class="line"><path d="M348 132h74M348 150h74M348 168h44" /></g>
                             </svg></div>
-                    <div class="tile-text">
-                        <h4>AI Chatbot with RAG</h4>
-                        <p>LangChain chatbot that answers from multiple sources.</p>
-                    </div>
-                </article>
+                        <div class="tile-text">
+                            <h3>AI Chatbot with RAG</h3>
+                            <p class="tile-type">Conversational AI</p>
+                            <p class="tile-desc">LangChain chatbot that draws on multiple sources to answer accurately.</p>
+                            <div class="tile-links"><span class="no-link">No public demo</span></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="scroller-foot">
+                    <button type="button" class="arrow" aria-label="Previous projects"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    <div class="progress" aria-hidden="true"><span></span></div>
+                    <button type="button" class="arrow" aria-label="Next projects"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                 </div>
             </div>
         </section>
@@ -548,8 +533,8 @@
 
     <!-- EmailJS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="network.js?v=4"></script>
-    <script src="script.js?v=4"></script>
+    <script src="network.js?v=5"></script>
+    <script src="script.js?v=5"></script>
 </body>
 
 </html>
