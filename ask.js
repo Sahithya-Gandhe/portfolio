@@ -62,7 +62,7 @@
         $('askSummary').textContent = result.found
             ? `Compared your question with ${result.compared} entries.`
             : `Compared your question with ${result.compared} entries. None was close enough.`;
-        $('askScores').replaceChildren(...result.ranked.slice(0, 5).map(({ item, score }) => {
+        $('askScores').replaceChildren(...result.ranked.slice(0, 5).filter(r => r.score >= 0.01).map(({ item, score }) => {
             const percent = Math.round(score * 100);
             const row = make('li', result.found && result.sources.some(s => s.item === item) ? 'used' : '');
             const bar = make('span', 'bar');
@@ -88,6 +88,15 @@
     samples.forEach(button => button.addEventListener('click', () => {
         input.value = button.textContent.trim();
         show(input.value);
+    }));
+
+    // Skills lead here: picking one asks about it
+    document.querySelectorAll('.skill-panel button').forEach(button => button.addEventListener('click', () => {
+        input.value = `Have you used ${button.textContent.trim()}?`;
+        show(input.value);
+        const panel = $('askPanel');
+        document.getElementById('ask').scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' });
+        panel.focus({ preventScroll: true });
     }));
 
     show(samples[0].textContent.trim());

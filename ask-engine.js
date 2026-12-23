@@ -27,7 +27,7 @@ const ASK_ITEMS = [
     { group: 'project', title: 'Loomy Labs', text: 'loomy labs ai education edtech learning modules generative ai students react.js node.js', answer: 'Loomy Labs is an AI education platform. I integrated generative AI for personalized learning modules and built its React interfaces and Node.js services.' },
     { group: 'project', title: 'AI Chatbot with RAG', text: 'ai chatbot chat bot rag langchain llm conversational sources retrieval', answer: 'AI Chatbot with RAG is a LangChain chatbot that uses RAG to pull context from several sources and answer more accurately.' },
 
-    { group: 'skill', title: 'GenAI and ML', terms: ['LLM', 'Prompt Engineering', 'RAG', 'Embeddings', 'Semantic Search', 'Vector Databases', 'Document Chunking', 'Cosine Similarity', 'Streaming', 'Ollama', 'Knowledge Graphs', 'Scikit-learn', 'PyTorch', 'NumPy', 'Pandas'], text: 'ai genai machine learning ml artificial intelligence models ranking' },
+    { group: 'skill', title: 'GenAI and ML', terms: ['LLMs', 'Prompt Engineering', 'RAG', 'Embeddings', 'Semantic Search', 'Vector Databases', 'Document Chunking', 'Cosine Similarity', 'Streaming', 'ML Ranking', 'Ollama', 'Knowledge Graphs', 'Scikit-learn', 'PyTorch', 'NumPy', 'Pandas'], text: 'ai genai machine learning ml artificial intelligence models ranking' },
     { group: 'skill', title: 'Languages', terms: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C'], text: 'programming languages code coding' },
     { group: 'skill', title: 'Frontend', terms: ['React.js', 'Next.js', 'HTML', 'CSS', 'Responsive UI Design', 'API Integration'], text: 'frontend interface ui web design' },
     { group: 'skill', title: 'Backend and APIs', terms: ['FastAPI', 'Node.js', 'Express.js', 'REST APIs', 'Microservices', 'Middleware', 'Async Programming', 'Prisma ORM', 'Mongoose', 'Pydantic', 'Zod', 'JWT', 'OAuth', 'Password Hashing'], text: 'backend server api authentication security' },
@@ -49,7 +49,7 @@ function createAskEngine(items = ASK_ITEMS) {
         db: 'database', login: 'authentication', auth: 'authentication', secure: 'security', speech: 'voice', mail: 'email', 'e-mail': 'email', embedding: 'embeddings', bot: 'chatbot', movie: 'movies', place: 'places'
     };
 
-    const clean = text => ` ${text.toLowerCase().replace(/c\+\+/g, 'cpp').replace(/c#/g, 'csharp').replace(/['’]/g, '').replace(/\be commerce\b/g, 'ecommerce').replace(/\b(node|next|react|express) js\b/g, '$1.js').replace(/[^a-z0-9.+#/-]+/g, ' ').replace(/[./-]+(?=\s|$)/g, '')} `;
+    const clean = text => ` ${text.toLowerCase().replace(/c\+\+/g, 'cpp').replace(/c#/g, 'csharp').replace(/['’]/g, '').replace(/\be commerce\b/g, 'ecommerce').replace(/\b(node|next|react|express) js\b/g, '$1.js').replace(/[^a-z0-9.+#/-]+/g, ' ').replace(/\bci ?\/ ?cd\b/g, 'cicd').replace(/\//g, ' ').replace(/[./-]+(?=\s|$)/g, '')} `;
     const singular = word => word.length > 4 && word.endsWith('s') && !/(ss|us|is|js)$/.test(word) ? word.slice(0, -1) : word;
     const canon = word => singular(SAME[word] || SAME[singular(word)] || word);
     const words = text => clean(text).split(' ').filter(Boolean).flatMap(w => canon(w).split(' ')).map(singular);

@@ -281,7 +281,7 @@ html { scrollbar-width: thin; scrollbar-color: #1C8FD0 transparent; }
 .project-diagram .core-dot { fill: var(--red); stroke: none; }
 
 /* ---------- Ask My Portfolio ---------- */
-.ask-section { max-width: 1120px; margin: 0 auto; padding: 5rem 1.25rem 2rem; }
+.ask-section { scroll-margin-top: 20px; max-width: 1120px; margin: 0 auto; padding: 5rem 1.25rem 2rem; }
 .ask-form { display: flex; max-width: 720px; margin: 0 auto 1.1rem; background: var(--panel); border: 2px solid var(--blue); border-radius: 8px; overflow: hidden; transition: box-shadow 0.25s, border-color 0.25s; }
 .ask-form:focus-within { border-color: var(--red); box-shadow: 0 0 30px rgba(230, 36, 41, 0.28); }
 .ask-form input { flex: 1; min-width: 0; padding: 1rem 1.2rem; font: 500 1.1rem var(--body); color: var(--text-color); background: none; border: 0; outline: none; }
@@ -297,6 +297,7 @@ html { scrollbar-width: thin; scrollbar-color: #1C8FD0 transparent; }
 .ask-panel { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); min-height: 310px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .ask-reply { display: flex; flex-direction: column; padding: 2rem; border-top: 3px solid var(--red); }
 .ask-why { padding: 2rem; background: var(--panel-2); border-top: 3px solid var(--blue); }
+.ask-panel:focus { outline: none; }
 .asked { font-weight: 600; color: var(--red); overflow-wrap: anywhere; }
 .ask-reply .answer { margin: 0.7rem 0 1.5rem; font-size: 1.25rem; line-height: 1.55; color: var(--text-color); }
 .sources { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
@@ -347,7 +348,10 @@ html { scrollbar-width: thin; scrollbar-color: #1C8FD0 transparent; }
 .skill-panel h3 { margin-bottom: 1.4rem; font-family: var(--hud); font-size: 1.1rem; }
 .skill-panel h3 i { margin-right: 0.5rem; color: var(--red); }
 .tools { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 0.75rem; }
-.tools li {
+.skill-panel button { font-family: var(--body); color: inherit; cursor: pointer; }
+.tools button {
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -361,10 +365,12 @@ html { scrollbar-width: thin; scrollbar-color: #1C8FD0 transparent; }
 }
 .tools svg, .tools i { width: 34px; height: 34px; font-size: 32px; line-height: 34px; color: var(--blue); fill: currentColor; transition: color 0.2s; }
 .tools span { font-size: 0.95rem; font-weight: 600; line-height: 1.2; }
-.tools li:hover { border-color: var(--red); transform: translateY(-3px); }
-.tools li:hover :is(svg, i) { color: var(--red); }
+.tools button:hover { border-color: var(--red); transform: translateY(-3px); }
+.tools button:hover :is(svg, i) { color: var(--red); }
 .concepts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; margin-top: 1.3rem; }
 .concepts li { position: relative; padding-left: 0.95rem; font-size: 1rem; line-height: 1.5; color: var(--muted); }
+.concepts button { padding: 0; font-size: inherit; line-height: inherit; background: none; border: 0; }
+.concepts button:hover { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
 .concepts li::before { content: ''; position: absolute; left: 0; top: 0.58em; width: 6px; height: 6px; background: var(--red); transform: rotate(45deg); }
 
 /* ---------- Contact ---------- */
@@ -417,7 +423,8 @@ html { scrollbar-width: thin; scrollbar-color: #1C8FD0 transparent; }
   .main-content :is(.projects, .experience, .skills, .contact) { width: 100%; padding: 3.5rem 1rem 1rem; }
 
   .hero .hero-now { justify-content: center; }
-  .ask-section { padding: 3.5rem 1rem 1rem; }
+  .ask-section { padding: 3.5rem 1rem 1rem; scroll-margin-top: 50px; }
+  .navbar .nav-links { background: var(--panel) !important; }
   .ask-panel { grid-template-columns: minmax(0, 1fr); }
   .ask-reply, .ask-why { padding: 1.4rem; }
   .ask-reply .answer { font-size: 1.12rem; }

@@ -5,6 +5,10 @@ const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
 
 if (hamburger && navLinks) {
+    // Keep the button's spoken state in step with the menu, however it was closed
+    new MutationObserver(() => hamburger.setAttribute('aria-expanded', String(hamburger.classList.contains('open'))))
+        .observe(hamburger, { attributes: true, attributeFilter: ['class'] });
+
     hamburger.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
