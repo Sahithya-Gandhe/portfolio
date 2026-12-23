@@ -352,6 +352,11 @@ function initOptimizedScrollAnimations() {
     
     function updateAnimations() {
         const scrolled = window.pageYOffset;
+        // Reading progress along the bottom of the navbar
+        const progress = document.getElementById('scrollProgress');
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress) progress.style.transform = `scaleX(${scrollable > 0 ? scrolled / scrollable : 0})`;
+
         // Navbar blur effect
         const navbar = document.querySelector('.navbar');
         if (navbar) {
@@ -527,6 +532,7 @@ function initMainPortfolio() {
     startNetwork(document.getElementById('hero'), reducedMotion);
     initScrollers();
     initSkillGlow();
+    initPipeline(reducedMotion);
     if (!reducedMotion) {
         createMatrixRain();
         if (window.matchMedia('(pointer: fine)').matches) initCursorTrail();

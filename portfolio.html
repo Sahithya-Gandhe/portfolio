@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="main.css?v=5">
+    <link rel="stylesheet" href="main.css?v=6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Visual layer on top of main.css. Remove this line to go back to the old look. -->
-    <link rel="stylesheet" href="enhance.css?v=5">
+    <link rel="stylesheet" href="enhance.css?v=6">
     <meta property="og:title" content="Sahithya Gande - Portfolio">
     <meta property="og:image" content="sahi.jfif">
 </head>
@@ -20,6 +20,7 @@
 <body>
     <!-- Navbar -->
     <nav class="navbar">
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
         <div class="nav-content">
             <div class="nav-left">
                 <h1>SAHITHYA GANDE</h1>
@@ -76,6 +77,8 @@
                             <div class="niche-secondary">RAG pipelines, LLM applications and scalable APIs</div>
                         </div>
                         <p class="hero-intro">I build production-grade AI applications and secure, low-latency backend systems with Python, FastAPI, Node.js and TypeScript.</p>
+
+                        <p class="hero-now"><span aria-hidden="true"></span>Currently SDE-1 at Cyond</p>
 
                         <!-- Hero Actions -->
                         <div class="hero-actions">
@@ -279,6 +282,45 @@
                     <button type="button" class="arrow" aria-label="Next projects"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                 </div>
             </div>
+        </section>
+
+        <!-- Interactive pipeline -->
+        <section class="pipeline" aria-labelledby="pipelineTitle">
+            <h2 class="section-title" id="pipelineTitle">How I Build AI</h2>
+            <p class="contact-subtitle">Pick a question and follow it through a recommendation pipeline like the one behind MySifarish.</p>
+            <div class="asks" role="group" aria-label="Sample questions">
+                <button type="button" class="ask" aria-pressed="true">A quiet cafe to work from</button>
+                <button type="button" class="ask" aria-pressed="false">A movie about space and family</button>
+                <button type="button" class="ask" aria-pressed="false">A book to build better habits</button>
+            </div>
+            <ol class="steps" id="steps">
+                <li class="step">
+                    <h3><i class="fas fa-comment-dots" aria-hidden="true"></i> Question</h3>
+                    <div class="step-body"><p class="step-text" data-out="question">A quiet cafe to work from</p></div>
+                    <p class="step-note">What the user asks, in plain words</p>
+                </li>
+                <li class="step">
+                    <h3><i class="fas fa-wave-square" aria-hidden="true"></i> Embedding</h3>
+                    <div class="step-body"><div class="vector" data-out="vector" aria-hidden="true"></div></div>
+                    <p class="step-note">Meaning becomes numbers</p>
+                </li>
+                <li class="step">
+                    <h3><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Vector search</h3>
+                    <div class="step-body"><svg class="space" data-out="space" viewBox="0 0 160 84" aria-hidden="true"></svg></div>
+                    <p class="step-note">The closest matches are found</p>
+                </li>
+                <li class="step">
+                    <h3><i class="fas fa-ranking-star" aria-hidden="true"></i> ML ranking</h3>
+                    <div class="step-body"><ul class="ranks" data-out="ranks"></ul></div>
+                    <p class="step-note">Trust and taste reorder them</p>
+                </li>
+                <li class="step">
+                    <h3><i class="fas fa-bolt" aria-hidden="true"></i> Answer</h3>
+                    <div class="step-body"><p class="step-text answer" data-out="answer" aria-live="polite">Corner Cafe: calm, good for long work sessions, and liked by people you trust.</p></div>
+                    <p class="step-note">A useful reply, with a reason</p>
+                </li>
+            </ol>
+            <p class="pipeline-note">Simplified illustration with sample data.</p>
         </section>
 
         <!-- Experience Section -->
@@ -526,6 +568,7 @@
         <!-- Footer -->
         <footer class="footer" id="footer">
             <div class="footer-content">
+                <a class="to-top" href="#hero">Back to top</a>
                 <p class="copyright">&copy; 2026 Sahithya Gande. All rights reserved.</p>
             </div>
         </footer>
@@ -533,8 +576,9 @@
 
     <!-- EmailJS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="network.js?v=5"></script>
-    <script src="script.js?v=5"></script>
+    <script src="network.js?v=6"></script>
+    <script src="pipeline.js?v=6"></script>
+    <script src="script.js?v=6"></script>
 </body>
 
 </html>
