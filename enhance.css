@@ -280,44 +280,47 @@ html { scrollbar-width: thin; scrollbar-color: #1C8FD0 transparent; }
 .project-diagram .core { fill: var(--panel); stroke: var(--red); stroke-width: 3; }
 .project-diagram .core-dot { fill: var(--red); stroke: none; }
 
-/* ---------- Pipeline ---------- */
-.pipeline { max-width: 1240px; margin: 0 auto; padding: 5rem 1.25rem 2rem; }
-.asks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-bottom: 2.5rem; }
-.ask { padding: 0.65rem 1.1rem; font: 600 1rem var(--body); color: var(--text-color); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+/* ---------- Ask My Portfolio ---------- */
+.ask-section { max-width: 1120px; margin: 0 auto; padding: 5rem 1.25rem 2rem; }
+.ask-form { display: flex; max-width: 720px; margin: 0 auto 1.1rem; background: var(--panel); border: 2px solid var(--blue); border-radius: 8px; overflow: hidden; transition: box-shadow 0.25s, border-color 0.25s; }
+.ask-form:focus-within { border-color: var(--red); box-shadow: 0 0 30px rgba(230, 36, 41, 0.28); }
+.ask-form input { flex: 1; min-width: 0; padding: 1rem 1.2rem; font: 500 1.1rem var(--body); color: var(--text-color); background: none; border: 0; outline: none; }
+.ask-form input::placeholder { color: var(--muted); opacity: 1; }
+.ask-form button { padding: 0 1.8rem; font: 700 1.05rem var(--body); color: #fff; background: #D32F2F; border: 0; }
+.ask-form button:hover { background: #B71C1C; }
+.ask-form button:focus-visible { outline: 3px solid var(--blue); outline-offset: -5px; }
+.asks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 2.25rem; }
+.ask { padding: 0.55rem 1rem; font: 600 0.98rem var(--body); color: var(--text-color); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
 .ask:hover { border-color: var(--red); }
-.ask[aria-pressed="true"] { color: var(--on-blue); background: var(--blue); border-color: var(--blue); }
+.ask[aria-pressed="true"] { border-color: var(--blue); color: var(--blue); }
 
-.steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.25rem; }
-.step { position: relative; display: flex; flex-direction: column; padding: 1.1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; transition: border-color 0.3s, box-shadow 0.3s; }
-.step h3 { font-size: 1.05rem; line-height: 1.3; }
-.step h3 i { width: 1.5rem; color: var(--red); }
-.step-body { display: flex; flex-direction: column; justify-content: center; height: 126px; margin: 0.6rem 0; transition: opacity 0.35s; }
-.step-note { margin-top: auto; font-size: 0.92rem; line-height: 1.4; color: var(--muted); }
-.step-text { font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
-.step-text.answer { font-size: 0.95rem; }
-/* wire to the next step; the red pulse runs along it */
-.step:not(:last-child)::before { content: ''; position: absolute; left: 100%; top: 50%; width: 2.25rem; height: 2px; background: var(--line); }
-.step:not(:last-child)::after { content: ''; position: absolute; left: 100%; top: calc(50% - 1px); width: 2.25rem; height: 4px; background: linear-gradient(90deg, var(--blue), var(--red)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
-.step.done:not(:last-child)::after { transform: scaleX(1); }
-.step.waiting .step-body { opacity: 0.12; }
-.step.active { border-color: var(--red); box-shadow: 0 0 26px rgba(230, 36, 41, 0.3); }
-.step.done { border-color: var(--blue); }
-
-.vector { display: flex; align-items: center; gap: 3px; height: 84px; }
-.vector span { flex: 1; min-width: 0; background: var(--blue); border-radius: 2px; transition: height 0.5s ease; }
-.vector span:nth-child(4n) { background: var(--red); }
-.space { width: 100%; height: auto; overflow: visible; }
-.space .dot { fill: var(--muted); opacity: 0.45; }
-.space .near { fill: var(--blue); }
-.space .query { fill: var(--red); }
-.space line { stroke: var(--blue); stroke-width: 1; }
-.space .reach { fill: none; stroke: var(--red); stroke-dasharray: 3 3; opacity: 0.7; }
-.ranks { list-style: none; display: grid; gap: 0.5rem; }
-.ranks li { font-size: 0.92rem; line-height: 1.25; color: var(--muted); }
-.ranks li:first-child { font-weight: 700; color: var(--text-color); }
-.ranks span { display: block; height: 5px; margin-top: 3px; background: var(--blue); border-radius: 3px; }
-.ranks li:first-child span { background: linear-gradient(90deg, var(--blue), var(--red)); }
-.pipeline-note { margin-top: 1.5rem; text-align: center; font-size: 0.92rem; color: var(--muted); }
+.ask-panel { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); min-height: 310px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.ask-reply { display: flex; flex-direction: column; padding: 2rem; border-top: 3px solid var(--red); }
+.ask-why { padding: 2rem; background: var(--panel-2); border-top: 3px solid var(--blue); }
+.asked { font-weight: 600; color: var(--red); overflow-wrap: anywhere; }
+.ask-reply .answer { margin: 0.7rem 0 1.5rem; font-size: 1.25rem; line-height: 1.55; color: var(--text-color); }
+.sources { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+.source { padding: 0.55rem 0.9rem; text-align: left; font-family: var(--body); color: var(--text-color); background: var(--panel-2); border: 1px solid var(--blue); border-radius: 6px; transition: background 0.2s, color 0.2s; }
+.source span { display: block; font-size: 0.85rem; color: var(--muted); }
+.source strong { font-size: 1rem; }
+.source:hover, .source:hover span { color: var(--on-blue); background: var(--blue); }
+.ask-why h3 { font-size: 1.1rem; }
+.ask-why p { margin: 0.25rem 0 1.1rem; font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
+.scores { list-style: none; display: grid; gap: 0.8rem; }
+.scores li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.75rem; font-size: 0.97rem; color: var(--muted); }
+.scores .used { font-weight: 600; color: var(--text-color); }
+.scores .percent { font-variant-numeric: tabular-nums; }
+.scores .bar { grid-column: 1 / -1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.scores .bar span { display: block; height: 100%; background: var(--muted); transform: scaleX(var(--score)); transform-origin: left; }
+.scores .used .bar span { background: linear-gradient(90deg, var(--blue), var(--red)); }
+.fresh .answer, .fresh .sources { animation: askIn 0.35s ease both; }
+.fresh .bar span { animation: askBar 0.6s ease both; }
+@keyframes askIn { from { opacity: 0; transform: translateY(8px); } }
+@keyframes askBar { from { transform: scaleX(0); } }
+.ask-note { max-width: 70ch; margin: 1.25rem auto 0; text-align: center; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+/* The card an answer points to; project cards sit in a clipped row, so theirs is inset */
+.main-content .found { outline: 3px solid var(--red); outline-offset: 4px; box-shadow: 0 0 40px rgba(230, 36, 41, 0.45); }
+.main-content .tile.found { outline-offset: -3px; }
 
 /* ---------- Experience ---------- */
 .job { position: relative; display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 5.5rem; padding-bottom: 3.25rem; }
@@ -399,16 +402,6 @@ html { scrollbar-width: thin; scrollbar-color: #1C8FD0 transparent; }
   .hero .hero-image { flex-basis: 300px; }
 }
 
-/* Pipeline turns vertical once five columns get tight */
-@media (max-width: 1100px) {
-  .steps { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 560px; margin: 0 auto; }
-  .step-body { height: auto; min-height: 60px; }
-  .space { max-width: 260px; }
-  .step:not(:last-child)::before { left: 50%; top: 100%; width: 2px; height: 1.75rem; }
-  .step:not(:last-child)::after { left: calc(50% - 1px); top: 100%; width: 4px; height: 1.75rem; background: linear-gradient(var(--blue), var(--red)); transform: scaleY(0); transform-origin: top; }
-  .step.done:not(:last-child)::after { transform: scaleY(1); }
-}
-
 @media (max-width: 768px) {
   :root { font-size: 15px; }
   .navbar .nav-content { width: 100%; padding: 0 1rem; }
@@ -424,7 +417,12 @@ html { scrollbar-width: thin; scrollbar-color: #1C8FD0 transparent; }
   .main-content :is(.projects, .experience, .skills, .contact) { width: 100%; padding: 3.5rem 1rem 1rem; }
 
   .hero .hero-now { justify-content: center; }
-  .pipeline { padding: 3.5rem 1rem 1rem; }
+  .ask-section { padding: 3.5rem 1rem 1rem; }
+  .ask-panel { grid-template-columns: minmax(0, 1fr); }
+  .ask-reply, .ask-why { padding: 1.4rem; }
+  .ask-reply .answer { font-size: 1.12rem; }
+  .ask-form input { padding: 0.95rem 1rem; font-size: 16px; }
+  .ask-form button { padding: 0 1.3rem; }
   .footer .footer-content { width: 100%; padding: 0; }
   /* Row runs to the screen edge */
   .track { margin: 0 -1rem; padding-inline: 1rem; scroll-padding-inline: 1rem; gap: 1rem; }

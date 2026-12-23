@@ -532,7 +532,6 @@ function initMainPortfolio() {
     startNetwork(document.getElementById('hero'), reducedMotion);
     initScrollers();
     initSkillGlow();
-    initPipeline(reducedMotion);
     if (!reducedMotion) {
         createMatrixRain();
         if (window.matchMedia('(pointer: fine)').matches) initCursorTrail();

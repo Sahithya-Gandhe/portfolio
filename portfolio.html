@@ -9,10 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="main.css?v=6">
+    <link rel="stylesheet" href="main.css?v=8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Visual layer on top of main.css. Remove this line to go back to the old look. -->
-    <link rel="stylesheet" href="enhance.css?v=6">
+    <link rel="stylesheet" href="enhance.css?v=8">
     <meta property="og:title" content="Sahithya Gande - Portfolio">
     <meta property="og:image" content="sahi.jfif">
 </head>
@@ -284,43 +284,33 @@
             </div>
         </section>
 
-        <!-- Interactive pipeline -->
-        <section class="pipeline" aria-labelledby="pipelineTitle">
-            <h2 class="section-title" id="pipelineTitle">How I Build AI</h2>
-            <p class="contact-subtitle">Pick a question and follow it through a recommendation pipeline like the one behind MySifarish.</p>
+        <!-- Ask My Portfolio: ask-engine.js does the search, ask.js draws it -->
+        <section class="ask-section" aria-labelledby="askTitle">
+            <h2 class="section-title" id="askTitle">Ask My Portfolio</h2>
+            <p class="contact-subtitle">Type a question about my projects, jobs or skills.</p>
+            <form class="ask-form" id="askForm" role="search">
+                <input type="text" id="askInput" maxlength="160" autocomplete="off" enterkeyhint="search" aria-label="Your question" placeholder="For example: have you used PostgreSQL?">
+                <button type="submit">Ask</button>
+            </form>
             <div class="asks" role="group" aria-label="Sample questions">
-                <button type="button" class="ask" aria-pressed="true">A quiet cafe to work from</button>
-                <button type="button" class="ask" aria-pressed="false">A movie about space and family</button>
-                <button type="button" class="ask" aria-pressed="false">A book to build better habits</button>
+                <button type="button" class="ask" aria-pressed="true">What AI projects have you built?</button>
+                <button type="button" class="ask" aria-pressed="false">Have you used Redis?</button>
+                <button type="button" class="ask" aria-pressed="false">Where do you work now?</button>
+                <button type="button" class="ask" aria-pressed="false">Show me healthcare projects</button>
             </div>
-            <ol class="steps" id="steps">
-                <li class="step">
-                    <h3><i class="fas fa-comment-dots" aria-hidden="true"></i> Question</h3>
-                    <div class="step-body"><p class="step-text" data-out="question">A quiet cafe to work from</p></div>
-                    <p class="step-note">What the user asks, in plain words</p>
-                </li>
-                <li class="step">
-                    <h3><i class="fas fa-wave-square" aria-hidden="true"></i> Embedding</h3>
-                    <div class="step-body"><div class="vector" data-out="vector" aria-hidden="true"></div></div>
-                    <p class="step-note">Meaning becomes numbers</p>
-                </li>
-                <li class="step">
-                    <h3><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Vector search</h3>
-                    <div class="step-body"><svg class="space" data-out="space" viewBox="0 0 160 84" aria-hidden="true"></svg></div>
-                    <p class="step-note">The closest matches are found</p>
-                </li>
-                <li class="step">
-                    <h3><i class="fas fa-ranking-star" aria-hidden="true"></i> ML ranking</h3>
-                    <div class="step-body"><ul class="ranks" data-out="ranks"></ul></div>
-                    <p class="step-note">Trust and taste reorder them</p>
-                </li>
-                <li class="step">
-                    <h3><i class="fas fa-bolt" aria-hidden="true"></i> Answer</h3>
-                    <div class="step-body"><p class="step-text answer" data-out="answer" aria-live="polite">Corner Cafe: calm, good for long work sessions, and liked by people you trust.</p></div>
-                    <p class="step-note">A useful reply, with a reason</p>
-                </li>
-            </ol>
-            <p class="pipeline-note">Simplified illustration with sample data.</p>
+            <div class="ask-panel" id="askPanel">
+                <div class="ask-reply">
+                    <p class="asked" id="askedText"></p>
+                    <p class="answer" id="askAnswer" aria-live="polite">Ask about a project, a job or a technology.</p>
+                    <div class="sources" id="askSources"></div>
+                </div>
+                <div class="ask-why">
+                    <h3>Closest matches</h3>
+                    <p id="askSummary"></p>
+                    <ul class="scores" id="askScores"></ul>
+                </div>
+            </div>
+            <p class="ask-note">A small search engine I run in your browser: TF-IDF vectors, cosine similarity and re-ranking. Answers come only from this portfolio.</p>
         </section>
 
         <!-- Experience Section -->
@@ -576,9 +566,10 @@
 
     <!-- EmailJS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="network.js?v=6"></script>
-    <script src="pipeline.js?v=6"></script>
-    <script src="script.js?v=6"></script>
+    <script src="network.js?v=8"></script>
+    <script src="ask-engine.js?v=8"></script>
+    <script src="ask.js?v=8"></script>
+    <script src="script.js?v=8"></script>
 </body>
 
 </html>
