@@ -470,26 +470,6 @@ function initHeroNetwork() {
     }
 }
 
-// Project category filter
-function initProjectFilter() {
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.projects-grid .project-card');
-    const grid = document.querySelector('.projects-grid');
-    const scroller = document.getElementById('projectsScroller');
-
-    buttons.forEach(button => {
-        button.addEventListener('click', () => {
-            const filter = button.dataset.filter;
-            buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-            grid.classList.toggle('is-filtered', filter !== 'all');
-            cards.forEach(card => {
-                card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
-            });
-            scroller.scrollLeft = 0;
-        });
-    });
-}
-
 // Front Page Functionality
 function initFrontPage() {
     const frontPageOverlay = document.getElementById('frontPageOverlay');
@@ -597,7 +577,6 @@ function initMainPortfolio() {
     initSkillTagAnimations();
     addRippleEffect();
     initHoverEffects();
-    initProjectFilter();
     
     // Initialize advanced effects
     initHeroNetwork();
