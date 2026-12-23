@@ -5,11 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sahithya Gande - Portfolio</title>
+    <meta name="description" content="Sahithya Gande, full stack developer and AI enthusiast. Web apps, SaaS platforms and AI products.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <meta property="og:image" content="">
-    <meta property="og:image:width" content="0">
-    <meta property="og:image:height" content="0">
+    <!-- Visual layer on top of main.css. Remove this line to go back to the old look. -->
+    <link rel="stylesheet" href="enhance.css">
+    <meta property="og:title" content="Sahithya Gande - Portfolio">
+    <meta property="og:image" content="sahi.jfif">
 </head>
 
 <body>
@@ -46,6 +51,16 @@
         <section class="hero" id="hero">
             <div class="hero-content">
                 <div class="hero-image">
+                    <svg class="reactor" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                        <circle class="ring ring-ticks" cx="200" cy="200" r="192" />
+                        <g class="spin">
+                            <circle class="ring ring-blue" cx="200" cy="200" r="178" pathLength="100" />
+                            <circle class="ring ring-red" cx="200" cy="200" r="178" pathLength="100" />
+                        </g>
+                        <g class="spin spin-back">
+                            <circle class="ring ring-thin" cx="200" cy="200" r="164" pathLength="100" />
+                        </g>
+                    </svg>
                     <img src="sahi.jfif" alt="Sahithya Gande">
                 </div>
                 <div class="hero-text">
@@ -114,76 +129,269 @@
         <!-- Projects Section -->
         <section class="projects" id="projects">
             <h2 class="section-title">Projects</h2>
-            <div class="projects-scroll-container">
+            <p class="section-lead">Client products built with Nexxify, alongside my own work.</p>
+            <div class="project-filters" role="group" aria-label="Filter projects">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span>13</span></button>
+                <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI <span>4</span></button>
+                <button type="button" class="filter-btn" data-filter="platform" aria-pressed="false">Platforms and SaaS <span>5</span></button>
+                <button type="button" class="filter-btn" data-filter="commerce" aria-pressed="false">E-commerce <span>2</span></button>
+                <button type="button" class="filter-btn" data-filter="management" aria-pressed="false">Management systems <span>3</span></button>
+            </div>
+            <div class="projects-scroll-container" id="projectsScroller">
                 <div class="projects-grid">
-                <div class="project-card">
-                    <h3>AI Virtual Assistant Website</h3>
-                    <p class="project-description">An innovative Application that allows users to ask questions, get
-                        real-time responses, and interact through a user-friendly interface. Helps users reduce work
-                        pressure by automating tasks using Voice Recognition and Dynamic Response.</p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">HTML</span>
-                        <span class="tech-tag">CSS</span>
-                        <span class="tech-tag">Javascript</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Sahithya-Gandhe/Virtual-WebAssistant" target="_blank"
-                            rel="noopener noreferrer" class="project-link github">
-                            GitHub Link
+                    <article class="project-card project-lead" data-category="platform">
+                        <a class="project-media" href="https://cyond.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/cyond.jpg" alt="Cyond website" width="1100" height="688" loading="lazy" decoding="async">
                         </a>
-                        <a href="https://sahithya-gandhe.github.io/Virtual-WebAssistant/" target="_blank"
-                            rel="noopener noreferrer" class="project-link live">
-                            Live Demo
-                        </a>
-                    </div>
-                </div>
+                        <div class="project-body">
+                            <h3>Cyond</h3>
+                            <p class="project-type">Construction tech</p>
+                            <p class="project-description">A platform for engineers to document site measurements and auto-generate BOQs, with a customer booking app on Flutter and AWS.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Flutter</span>
+                                <span class="tech-tag">AWS</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://cyond.com" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit Cyond">Visit site</a>
+                            </div>
+                        </div>
+                    </article>
 
-                <div class="project-card">
-                    <h3>Re-Book Hub</h3>
-                    <p class="project-description">A web platform that helps students sell and buy stationery easily
-                        within their community. The system includes authentication, user profiles, and product listings
-                        to make reselling convenient and accessible.</p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">HTML</span>
-                        <span class="tech-tag">CSS</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">Supabase</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Sahithya-Gandhe/The-ReBookHub" target="_blank"
-                            rel="noopener noreferrer" class="project-link github">
-                            GitHub Link
+                    <article class="project-card" data-category="platform">
+                        <a class="project-media" href="https://hourgym.in" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/hourgym.jpg" alt="Hour Gym website" width="1100" height="688" loading="lazy" decoding="async">
                         </a>
-                        <a href="https://the-rebookhub.onrender.com/" target="_blank" rel="noopener noreferrer"
-                            class="project-link live">
-                            Live Demo
-                        </a>
-                    </div>
-                </div>
+                        <div class="project-body">
+                            <h3>Hour Gym</h3>
+                            <p class="project-type">Fitness booking</p>
+                            <p class="project-description">Flexible fitness booking: find, compare and book gyms by the hour, day or week. Includes a web admin and Flutter apps.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Flutter</span>
+                                <span class="tech-tag">Web admin</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://hourgym.in" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit Hour Gym">Visit site</a>
+                            </div>
+                        </div>
+                    </article>
 
-                <div class="project-card">
-                    <h3>NOC Management System</h3>
-                    <p class="project-description">Designed and deployed a full-stack approval workflow system using
-                        React.js, Express.js, and Firebase. Automated request validation and status tracking, reducing
-                        approval turnaround from days to hours. Focused on reliability through rigorous testing and
-                        debugging before deployment.</p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">React JS</span>
-                        <span class="tech-tag">Express JS</span>
-                        <span class="tech-tag">Firebase</span>
-                        <span class="tech-tag">Node.js</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Sahithya-Gandhe/sritwnoc" target="_blank" rel="noopener noreferrer"
-                            class="project-link github">
-                            GitHub Link
+                    <article class="project-card" data-category="ai">
+                        <a class="project-media" href="https://mysifarish.ai" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/mysifarish.jpg" alt="My Sifarish website" width="1100" height="688" loading="lazy" decoding="async">
                         </a>
-                        <a href="https://sritwnoc-frontend.onrender.com/" target="_blank" rel="noopener noreferrer"
-                            class="project-link live">
-                            Live Demo
+                        <div class="project-body">
+                            <h3>My Sifarish</h3>
+                            <p class="project-type">AI recommendations</p>
+                            <p class="project-description">ML-powered place recommendations that capture taste and suggest personalized locations at scale.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Machine learning</span>
+                                <span class="tech-tag">Personalization</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://mysifarish.ai" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit My Sifarish">Visit site</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="platform">
+                        <a class="project-media" href="https://www.nutrimony.in/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/nutrimony.jpg" alt="Nutrimony website" width="1100" height="558" loading="lazy" decoding="async">
                         </a>
-                    </div>
-                </div>
+                        <div class="project-body">
+                            <h3>Nutrimony</h3>
+                            <p class="project-type">Nutrition SaaS</p>
+                            <p class="project-description">Personalized nutrition SaaS with secure authentication and custom reports generated in seconds.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">Express.js</span>
+                                <span class="tech-tag">React.js</span>
+                                <span class="tech-tag">Node.js</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://www.nutrimony.in/" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit Nutrimony">Visit site</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="commerce">
+                        <a class="project-media" href="https://zeevaprelaunch-one.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/zeeva.jpg" alt="Zeeva by Omni website" width="1100" height="688" loading="lazy" decoding="async">
+                        </a>
+                        <div class="project-body">
+                            <h3>Zeeva by Omni</h3>
+                            <p class="project-type">E-commerce marketplace</p>
+                            <p class="project-description">A premium marketplace for fresh seafood and heritage proteins from FSSAI-certified sellers, with a pre-launch site and waitlist.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Marketplace</span>
+                                <span class="tech-tag">Waitlist</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://zeevaprelaunch-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit Zeeva by Omni">Visit site</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="platform">
+                        <a class="project-media" href="https://landingpage-virid-tau.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/kummify.jpg" alt="Kummify website" width="1100" height="688" loading="lazy" decoding="async">
+                        </a>
+                        <div class="project-body">
+                            <h3>Kummify</h3>
+                            <p class="project-type">Restaurant POS</p>
+                            <p class="project-description">A POS with nutrition tracking. Superadmin, restaurant admin and customer panels keep restaurant orders calm.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">POS</span>
+                                <span class="tech-tag">Multi-panel</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://landingpage-virid-tau.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit Kummify">Visit site</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="management">
+                        <a class="project-media" href="https://sridathahospitals.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/sri-datta.jpg" alt="Sri Datta Hospitals website" width="1100" height="688" loading="lazy" decoding="async">
+                        </a>
+                        <div class="project-body">
+                            <h3>Sri Datta Hospitals</h3>
+                            <p class="project-type">Healthcare</p>
+                            <p class="project-description">Multi-specialty hospital website with doctor search and appointment booking, backed by a CRM for patient registration, diet charts, staff coordination and task tracking.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Appointments</span>
+                                <span class="tech-tag">Hospital CRM</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://sridathahospitals.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit Sri Datta Hospitals">Visit site</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="management">
+                        <a class="project-media" href="https://agastheeswaradevasthanam.in/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/agastheeswara.jpg" alt="Sri Agastheeswara Devasthanam website" width="1100" height="688" loading="lazy" decoding="async">
+                        </a>
+                        <div class="project-body">
+                            <h3>Sri Agastheeswara Devasthanam</h3>
+                            <p class="project-type">Temple and devotional</p>
+                            <p class="project-description">Bilingual English and Telugu website for an ancient Shaiva temple near Tirupati, with history, gallery and Annadanam donations, plus a temple management CRM.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Bilingual</span>
+                                <span class="tech-tag">Donations</span>
+                                <span class="tech-tag">Temple CRM</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://agastheeswaradevasthanam.in/" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit Sri Agastheeswara Devasthanam">Visit site</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="management">
+                        <a class="project-media" href="https://sritwnoc-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/sritwnoc.jpg" alt="NOC Management System website" width="1100" height="688" loading="lazy" decoding="async">
+                        </a>
+                        <div class="project-body">
+                            <h3>NOC Management System</h3>
+                            <p class="project-type">Approval workflow</p>
+                            <p class="project-description">Designed and deployed a full-stack approval workflow system. Automated request validation and status tracking, reducing approval turnaround from days to hours. Focused on reliability through rigorous testing and debugging before deployment.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React JS</span>
+                                <span class="tech-tag">Express JS</span>
+                                <span class="tech-tag">Firebase</span>
+                                <span class="tech-tag">Node.js</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://sritwnoc-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit NOC Management System">Visit site</a>
+                                <a href="https://github.com/Sahithya-Gandhe/sritwnoc" target="_blank" rel="noopener noreferrer" class="project-link github" aria-label="NOC Management System source on GitHub">GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="commerce">
+                        <a class="project-media" href="https://the-rebookhub.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/rebookhub.jpg" alt="Re-Book Hub website" width="1100" height="688" loading="lazy" decoding="async">
+                        </a>
+                        <div class="project-body">
+                            <h3>Re-Book Hub</h3>
+                            <p class="project-type">Student resale store</p>
+                            <p class="project-description">A web platform that helps students sell and buy used books and stationery within their community, with authentication, user profiles and product listings.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Supabase</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://the-rebookhub.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit Re-Book Hub">Visit site</a>
+                                <a href="https://github.com/Sahithya-Gandhe/The-ReBookHub" target="_blank" rel="noopener noreferrer" class="project-link github" aria-label="Re-Book Hub source on GitHub">GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="ai platform">
+                        <div class="project-media project-diagram">
+                            <svg viewBox="0 0 480 300" role="img" aria-label="Diagram: a branching learning path">
+                                <g class="wire"><path d="M80 150H160L210 90H290L340 150H400" /><path d="M160 150L210 210H290L340 150" /></g>
+                                <path class="wire hot" d="M80 150H160L210 90H290" />
+                                <g class="node"><circle cx="80" cy="150" r="20" /><circle cx="210" cy="210" r="16" /><circle cx="290" cy="210" r="16" /><circle cx="210" cy="90" r="16" /></g>
+                                <circle class="core" cx="290" cy="90" r="24" /><circle class="core-dot" cx="290" cy="90" r="8" />
+                                <path class="node" d="M400 118l40 18-40 18-40-18z" /><path class="line" d="M378 146v20c12 10 32 10 44 0v-20" />
+                            </svg>
+                        </div>
+                        <div class="project-body">
+                            <h3>Loomy Labs</h3>
+                            <p class="project-type">EdTech SaaS</p>
+                            <p class="project-description">AI education SaaS with personalized paths and generative learning modules for thousands of active students.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React.js</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">Generative AI</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="ai">
+                        <div class="project-media project-diagram">
+                            <svg viewBox="0 0 480 300" role="img" aria-label="Diagram: several sources feeding one chatbot answer">
+                                <g class="wire"><path d="M110 70H190L230 135" /><path d="M110 150H222" /><path d="M110 230H190L230 165" /></g>
+                                <path class="wire hot" d="M278 150H330" />
+                                <g class="node"><rect x="50" y="48" width="60" height="44" /><rect x="50" y="128" width="60" height="44" /><rect x="50" y="208" width="60" height="44" /></g>
+                                <g class="line"><path d="M62 64h36M62 76h24M62 144h36M62 156h24M62 224h36M62 236h24" /></g>
+                                <circle class="core" cx="250" cy="150" r="28" /><circle class="core-dot" cx="250" cy="150" r="9" />
+                                <path class="node" d="M330 108h110v84h-78l-18 18v-18h-14z" />
+                                <g class="line"><path d="M348 132h74M348 150h74M348 168h44" /></g>
+                            </svg>
+                        </div>
+                        <div class="project-body">
+                            <h3>AI Chatbot with RAG</h3>
+                            <p class="project-type">Conversational AI</p>
+                            <p class="project-description">A LangChain RAG chatbot with multi-source context and sharper response accuracy for operators.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">LangChain</span>
+                                <span class="tech-tag">RAG</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="ai">
+                        <a class="project-media" href="https://sahithya-gandhe.github.io/Virtual-WebAssistant/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                            <img src="projects/virtual-assistant.jpg" alt="AI Virtual Assistant Website website" width="1100" height="688" loading="lazy" decoding="async">
+                        </a>
+                        <div class="project-body">
+                            <h3>AI Virtual Assistant Website</h3>
+                            <p class="project-type">Voice assistant</p>
+                            <p class="project-description">Lets users ask questions, get real-time responses and interact through a friendly interface. Reduces work pressure by automating tasks using voice recognition and dynamic response.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">JavaScript</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://sahithya-gandhe.github.io/Virtual-WebAssistant/" target="_blank" rel="noopener noreferrer" class="project-link live" aria-label="Visit AI Virtual Assistant Website">Visit site</a>
+                                <a href="https://github.com/Sahithya-Gandhe/Virtual-WebAssistant" target="_blank" rel="noopener noreferrer" class="project-link github" aria-label="AI Virtual Assistant Website source on GitHub">GitHub</a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -192,34 +400,35 @@
         <section class="experience" id="experience">
             <h2 class="section-title">Experience</h2>
             <div class="experience-card">
-                <div class="experience-header"></div>
-                <div class="company-info"></div>
-                <h3 class="company-name">Nexxify Inc.</h3>
-                <div class="role-info">
-                    <span class="role-title">Full-Stack Developer</span>
-                    <span class="duration">2023 - Present</span>
+                <div class="experience-header">
+                    <div class="company-info">
+                        <h3 class="company-name">Nexxify Inc.</h3>
+                        <div class="role-info">
+                            <span class="role-title">Full-Stack Developer</span>
+                            <span class="duration">2023 - Present</span>
+                        </div>
+                    </div>
+                    <div class="company-logo">
+                        <i class="fas fa-building"></i>
+                    </div>
                 </div>
-            </div>
-            <div class="company-logo">
-                <i class="fas fa-building"></i>
-            </div>
-            </div>
 
-            <div class="experience-description">
-                <p>As a dedicated full-stack developer, I engineer and deliver production-ready solutions for complex
-                    web applications. I specialize in building responsive, data-driven dashboards with robust features
-                    including secure authentication, real-time KPI tracking, and end-to-end order management. My work
-                    leverages a modern tech stack—React, Express.js, AWS—and a keen eye for design, using Tailwind CSS
-                    and Framer Motion to create intuitive and fluid user experiences.</p>
-            </div>
+                <div class="experience-description">
+                    <p>As a dedicated full-stack developer, I engineer and deliver production-ready solutions for complex
+                        web applications. I specialize in building responsive, data-driven dashboards with robust features
+                        including secure authentication, real-time KPI tracking, and end-to-end order management. My work
+                        leverages a modern tech stack—React, Express.js, AWS—and a keen eye for design, using Tailwind CSS
+                        and Framer Motion to create intuitive and fluid user experiences.</p>
+                </div>
 
-            <div class="tech-stack">
-                <span class="tech-tag">React JS</span>
-                <span class="tech-tag">Express.js</span>
-                <span class="tech-tag">AWS</span>
-                <span class="tech-tag">Tailwind CSS</span>
-                <span class="tech-tag">Framer Motion</span>
-                <span class="tech-tag">JavaScript</span>
+                <div class="tech-stack">
+                    <span class="tech-tag">React JS</span>
+                    <span class="tech-tag">Express.js</span>
+                    <span class="tech-tag">AWS</span>
+                    <span class="tech-tag">Tailwind CSS</span>
+                    <span class="tech-tag">Framer Motion</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
             </div>
 
             <!-- <div class="key-achievements">
@@ -248,7 +457,7 @@
             <!-- Project 1: Nutrimony -->
             <div class="project-under-experience nutrition-project">
                 <div class="project-header">
-                    <div class="project-icon">🥗</div>
+                    <div class="project-icon"><i class="fas fa-leaf"></i></div>
                     <div class="project-title-section">
                         <h4>Nutrimony - Personalized Nutrition SAAS</h4>
                         <p class="project-subtitle">Full-Stack Development & System Architecture</p>
@@ -281,7 +490,7 @@
             <!-- Project 2: Loomy Labs -->
             <div class="project-under-experience education-project">
                 <div class="project-header">
-                    <div class="project-icon">🎓</div>
+                    <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
                     <div class="project-title-section">
                         <h4>Loomy Labs - AI-Powered Education Platform</h4>
                         <p class="project-subtitle">AI Integration & Frontend Development</p>
@@ -311,7 +520,6 @@
                 </div>
             </div>
                 </div>
-            </div>
             </div>
 
             <!-- PathCreators Internship -->
@@ -513,7 +721,7 @@
                     <div class="info-card">
                         <i class="fas fa-envelope"></i>
                         <h4>Email</h4>
-                        <p>sahithyagandhe@gmail.com</p>
+                        <p><a href="mailto:sahithyagandhe@gmail.com">sahithyagandhe@gmail.com</a></p>
                     </div>
                     <div class="info-card">
                         <i class="fas fa-map-marker-alt"></i>
@@ -522,15 +730,15 @@
                     </div>
                     <div class="social-links">
                         <a href="https://www.linkedin.com/in/sahithyagandhe/" target="_blank" rel="noopener noreferrer"
-                            title="LinkedIn Profile">
+                            title="LinkedIn Profile" aria-label="LinkedIn profile">
                             <i class="fab fa-linkedin social-icon"></i>
                         </a>
                         <a href="https://github.com/Sahithya-Gandhe" target="_blank" rel="noopener noreferrer"
-                            title="GitHub Profile">
+                            title="GitHub Profile" aria-label="GitHub profile">
                             <i class="fab fa-github social-icon"></i>
                         </a>
                         <a href="https://leetcode.com/u/sahithyag_1313/" target="_blank" rel="noopener noreferrer"
-                            title="LeetCode Profile">
+                            title="LeetCode Profile" aria-label="LeetCode profile">
                             <i class="fas fa-code social-icon"></i>
                         </a>
                     </div>
@@ -541,7 +749,7 @@
         <!-- Footer -->
         <footer class="footer" id="footer">
             <div class="footer-content">
-                <p class="copyright">&copy; 2025 Sahithya Gande. All rights reserved.</p>
+                <p class="copyright">&copy; 2026 Sahithya Gande. All rights reserved.</p>
             </div>
         </footer>
     </main>

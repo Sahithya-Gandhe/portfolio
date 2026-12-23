@@ -596,3 +596,31 @@ html, body {
     background: rgba(0, 0, 0, 0.8);
   }
 }
+
+/* ===== REFINEMENTS ===== */
+.main-quote { word-spacing: normal; letter-spacing: 0.02em; text-wrap: balance; }
+.main-quote span { margin-right: 0; }
+.secondary-text { word-spacing: normal; letter-spacing: 0.03em; text-wrap: balance; }
+.secondary-text span { margin-right: 0; }
+.portfolio-button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.front-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(1000px, 170vw);
+  transform: translate(-50%, -50%);
+  fill: none;
+  pointer-events: none;
+}
+.front-rings .ticks { stroke: var(--arc-reactor-glow); stroke-width: 5; stroke-dasharray: 0.6 8; opacity: 0.4; }
+.front-rings .blue { stroke: var(--arc-reactor-glow); stroke-width: 1.5; stroke-dasharray: 30 20 12 38; opacity: 0.7; }
+.front-rings .red { stroke: var(--spider-red); stroke-width: 2.5; stroke-dasharray: 9 91; stroke-dashoffset: -34; }
+.front-rings .spin { transform-origin: 200px 200px; animation: frontSpin 60s linear infinite; }
+@keyframes frontSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section, .hero-section::before, .front-rings .spin { animation: none; }
+  .main-quote span { animation-duration: 0.01s; animation-delay: 0s; }
+  .particles-container { display: none; }
+}

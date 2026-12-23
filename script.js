@@ -1,3 +1,5 @@
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Mobile menu toggle functionality
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
@@ -143,8 +145,8 @@ themeToggle.addEventListener('click', () => {
 // Scroll animations
 function initScrollAnimations() {
     const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        threshold: 0, // tall sections may never reach a percentage threshold
+        rootMargin: '0px 0px -80px 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -235,26 +237,6 @@ function addRippleEffect() {
     });
 }
 
-// Smooth reveal animation for cards
-function initCardRevealAnimations() {
-    const cards = document.querySelectorAll('.project-card, .experience-card, .achievement-card');
-
-    const cardObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry, index) => {
-            if (entry.isIntersecting) {
-                setTimeout(() => {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }, index * 100);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    cards.forEach(card => {
-        cardObserver.observe(card);
-    });
-}
-
 // Add hover sound effect (optional)
 function initHoverEffects() {
     const interactiveElements = document.querySelectorAll('.project-card, .nav-links a, .theme-toggle');
@@ -288,14 +270,16 @@ function createMatrixRain() {
         }, 5000);
     }
 
-    // Only show matrix effect in dark mode
+    // Only show matrix effect in dark mode, with a single timer
+    let matrixTimer = null;
     function toggleMatrixEffect() {
         const isDark = document.body.getAttribute('data-theme') === 'dark';
         matrixContainer.style.display = isDark ? 'block' : 'none';
         
-        if (isDark) {
-            setInterval(createMatrixChar, 100);
-        }
+        clearInterval(matrixTimer);
+        matrixTimer = isDark
+            ? setInterval(() => { if (!document.hidden) createMatrixChar(); }, 100)
+            : null;
     }
 
     toggleMatrixEffect();
@@ -303,20 +287,6 @@ function createMatrixRain() {
     // Listen for theme changes
     const observer = new MutationObserver(toggleMatrixEffect);
     observer.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
-}
-
-// Neural network nodes animation
-function createNeuralNodes() {
-    const nodeCount = 15;
-    
-    for (let i = 0; i < nodeCount; i++) {
-        const node = document.createElement('div');
-        node.className = 'neural-node';
-        node.style.left = Math.random() * 100 + 'vw';
-        node.style.top = Math.random() * 100 + 'vh';
-        node.style.animationDelay = Math.random() * 3 + 's';
-        document.body.appendChild(node);
-    }
 }
 
 // Advanced cursor trail effect
@@ -378,18 +348,6 @@ function initOptimizedScrollAnimations() {
     
     function updateAnimations() {
         const scrolled = window.pageYOffset;
-        const windowHeight = window.innerHeight;
-        
-        // Parallax for hero section
-        const hero = document.querySelector('.hero-image img');
-        if (hero) {
-            const heroRect = hero.getBoundingClientRect();
-            if (heroRect.top < windowHeight && heroRect.bottom > 0) {
-                const rate = scrolled * -0.3;
-                hero.style.transform = `translateY(${rate}px) rotateY(${scrolled * 0.05}deg)`;
-            }
-        }
-        
         // Navbar blur effect
         const navbar = document.querySelector('.navbar');
         if (navbar) {
@@ -410,75 +368,126 @@ function initOptimizedScrollAnimations() {
     window.addEventListener('scroll', requestTick);
 }
 
-// AI-inspired particle system
-function initParticleSystem() {
+// Circuit network behind the hero: blue nodes, some red, linking to the pointer
+function initHeroNetwork() {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+
     const canvas = document.createElement('canvas');
-    canvas.style.position = 'fixed';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    canvas.style.pointerEvents = 'none';
-    canvas.style.zIndex = '-1';
-    canvas.style.opacity = '0.3';
-    document.body.appendChild(canvas);
+    canvas.className = 'hero-net';
+    canvas.setAttribute('aria-hidden', 'true');
+    hero.prepend(canvas);
 
     const ctx = canvas.getContext('2d');
-    const particles = [];
-    
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+    const LINK = 130;
+    const pointer = { x: -999, y: -999 };
+    let nodes = [], w = 0, h = 0, blue = '', red = '', frame = null, visible = true;
+
+    function readColors() {
+        const css = getComputedStyle(document.body);
+        blue = css.getPropertyValue('--arc-reactor-glow').trim();
+        red = css.getPropertyValue('--spider-red').trim();
     }
-    
-    function createParticle() {
-        return {
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            vx: (Math.random() - 0.5) * 0.5,
-            vy: (Math.random() - 0.5) * 0.5,
-            size: Math.random() * 2 + 1,
-            opacity: Math.random() * 0.5 + 0.2
-        };
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const newW = hero.clientWidth, newH = hero.clientHeight;
+        if (newW === w && newH === h) return;
+        w = newW;
+        h = newH;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(80, Math.round(w * h / 13000));
+        nodes = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            red: i % 5 === 0
+        }));
+        draw();
     }
-    
-    function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        // Only show particles in dark mode
-        const isDark = document.body.getAttribute('data-theme') === 'dark';
-        if (!isDark) {
-            requestAnimationFrame(animate);
-            return;
-        }
-        
-        ctx.fillStyle = '#00d4ff';
-        
-        particles.forEach((particle, index) => {
-            particle.x += particle.vx;
-            particle.y += particle.vy;
-            
-            if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
-            if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
-            
-            ctx.globalAlpha = particle.opacity;
+
+    function link(a, b, reach, strength) {
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d > reach) return;
+        ctx.globalAlpha = (1 - d / reach) * strength;
+        ctx.strokeStyle = a.red ? red : blue;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, w, h);
+        nodes.forEach((n, i) => {
+            for (let j = i + 1; j < nodes.length; j++) link(n, nodes[j], LINK, 0.35);
+            link(n, pointer, 190, 0.7);
+            ctx.globalAlpha = 0.8;
+            ctx.fillStyle = n.red ? red : blue;
             ctx.beginPath();
-            ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+            ctx.arc(n.x, n.y, n.red ? 2.4 : 1.7, 0, Math.PI * 2);
             ctx.fill();
         });
-        
-        requestAnimationFrame(animate);
     }
-    
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    
-    // Initialize particles
-    for (let i = 0; i < 50; i++) {
-        particles.push(createParticle());
+
+    function tick() {
+        nodes.forEach(n => {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+        });
+        draw();
+        frame = requestAnimationFrame(tick);
     }
-    
-    animate();
+
+    // Animate only while the hero is on screen
+    function update() {
+        cancelAnimationFrame(frame);
+        if (visible && !reducedMotion) frame = requestAnimationFrame(tick);
+    }
+
+    readColors();
+    resize();
+    new ResizeObserver(resize).observe(hero);
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        update();
+    }).observe(hero);
+    new MutationObserver(() => { readColors(); draw(); })
+        .observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+
+    if (!reducedMotion) {
+        hero.addEventListener('pointermove', e => {
+            const r = hero.getBoundingClientRect();
+            pointer.x = e.clientX - r.left;
+            pointer.y = e.clientY - r.top;
+        });
+        hero.addEventListener('pointerleave', () => { pointer.x = pointer.y = -999; });
+    }
+}
+
+// Project category filter
+function initProjectFilter() {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.projects-grid .project-card');
+    const grid = document.querySelector('.projects-grid');
+    const scroller = document.getElementById('projectsScroller');
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.filter;
+            buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+            grid.classList.toggle('is-filtered', filter !== 'all');
+            cards.forEach(card => {
+                card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
+            });
+            scroller.scrollLeft = 0;
+        });
+    });
 }
 
 // Front Page Functionality
@@ -587,19 +596,20 @@ function initMainPortfolio() {
     initOptimizedScrollAnimations();
     initSkillTagAnimations();
     addRippleEffect();
-    initCardRevealAnimations();
     initHoverEffects();
+    initProjectFilter();
     
     // Initialize advanced effects
-    createMatrixRain();
-    createNeuralNodes();
-    initCursorTrail();
-    initParticleSystem();
+    initHeroNetwork();
+    if (!reducedMotion) {
+        createMatrixRain();
+        if (window.matchMedia('(pointer: fine)').matches) initCursorTrail();
+    }
 
     // Enhanced typing effect for hero title
     setTimeout(() => {
         const heroTitle = document.querySelector('.hero-text h1');
-        if (heroTitle) {
+        if (heroTitle && !reducedMotion) {
             const originalText = heroTitle.textContent;
             enhancedTypeWriter(heroTitle, originalText, 100);
         }
