@@ -643,7 +643,7 @@ function initContactForm() {
             ]);
 
             if (notificationResponse.status === 200) {
-                showStatus('Message sent successfully! I\'ll get back to you soon.', 'success');
+                showStatus('Got it, thank you. I\'ll reply by email.', 'success');
                 contactForm.reset();
             }
         } catch (error) {
